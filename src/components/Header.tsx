@@ -74,11 +74,11 @@ export default function Header() {
 
           <div className="flex items-center gap-2">
             <a
-              href="/Portfolio/AshishPipaliya_ReactNative_CV.pdf"
+              href="/Portfolio/AshishPipaliya_ReactNative_Resume.pdf"
               download
               className="hidden btn-primary text-sm md:inline-flex"
             >
-              Download CV
+              Download résumé
             </a>
             <button
               aria-label="Toggle menu"
@@ -119,11 +119,11 @@ export default function Header() {
                   </a>
                 ))}
                 <a
-                  href="/Portfolio/AshishPipaliya_ReactNative_CV.pdf"
+                  href="/Portfolio/AshishPipaliya_ReactNative_Resume.pdf"
                   download
                   className="btn-primary mt-2 w-full text-sm"
                 >
-                  Download CV
+                  Download résumé
                 </a>
               </div>
             </motion.div>

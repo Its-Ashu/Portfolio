@@ -22,7 +22,7 @@ function NotFoundComponent() {
         <p className="mt-2 text-sm text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <a href="/" className="btn-primary mt-6 inline-flex">
+        <a href="/Portfolio/" className="btn-primary mt-6 inline-flex">
           Go home
         </a>
       </div>
@@ -51,7 +51,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Try again
           </button>
-          <a href="/" className="btn-ghost">Go home</a>
+          <a href="/Portfolio/" className="btn-ghost">Go home</a>
         </div>
       </div>
     </div>
@@ -63,22 +63,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ashish Pipaliya — React Native Engineer" },
+      { title: "Ashish Pipaliya, React Native Engineer" },
       {
         name: "description",
         content:
-          "React Native engineer with 3+ years building scalable, high-performance mobile apps for brands like GNC, Kalki, and Bombay Shirt Company.",
+          "React Native engineer in Surat, India. 15+ production apps, five with over 1 million Google Play installs each.",
       },
       { name: "author", content: "Ashish Pipaliya" },
-      { property: "og:title", content: "Ashish Pipaliya — React Native Engineer" },
+      { property: "og:title", content: "Ashish Pipaliya, React Native Engineer" },
       {
         property: "og:description",
         content:
-          "React Native engineer crafting scalable, high-performance mobile experiences.",
+          "15+ production apps, five with over 1 million Google Play installs each.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#13111d" },
+      { property: "og:image", content: "https://its-ashu.github.io/Portfolio/og-card.png" },
+      { name: "twitter:image", content: "https://its-ashu.github.io/Portfolio/og-card.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

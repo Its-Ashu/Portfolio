@@ -1,7 +1,11 @@
-export const projects = [
+// `installs` is the public Google Play band, checked on 1 January 2027.
+const bands = { '1M+': 5, '500K+': 4, '100K+': 3, '50K+': 2, '10K+': 1 };
+
+const allProjects = [
   // Client Projects - Appmaker.xyz
   {
     slug: 'gnc-india',
+    installs: '1M+',
     title: 'GNC',
     date: '2024',
     role: 'React Native Developer',
@@ -38,7 +42,7 @@ export const projects = [
       'Fixed multiple UI and flow-related issues based on user behavior',
     ],
     result: [
-      'Improved app performance by around 50%',
+      'Quicker product screens through lighter renders and fewer repeated requests',
       'Reduced checkout drop-offs with a smoother payment flow',
       'Faster and more responsive shopping experience for users',
       'Overall improvement in app stability and usability',
@@ -59,6 +63,7 @@ export const projects = [
   },
   {
     slug: 'bombay-shirt',
+    installs: '100K+',
     title: 'Bombay Shirt Company',
     date: '2024',
     role: 'React Native Developer',
@@ -109,6 +114,7 @@ export const projects = [
   },
   {
     slug: 'bellavita',
+    installs: '1M+',
     title: 'Bellavita Organic',
     date: '2024',
     role: 'React Native Developer',
@@ -160,6 +166,7 @@ export const projects = [
   },
   {
     slug: 'kalki',
+    installs: '100K+',
     title: 'Kalki Fashion',
     date: '2024',
     role: 'React Native Developer',
@@ -262,6 +269,7 @@ export const projects = [
   },
   {
     slug: 'voyage-eyewear',
+    installs: '50K+',
     title: 'Voyage Eyewear',
     date: '2024',
     role: 'React Native Developer',
@@ -348,6 +356,7 @@ export const projects = [
   },
   {
     slug: 'house-of-rare',
+    installs: '1M+',
     title: 'House of Rare',
     date: '2024',
     role: 'React Native Developer',
@@ -382,6 +391,7 @@ export const projects = [
   },
   {
     slug: 'renee-cosmetics',
+    installs: '1M+',
     title: 'Renee Cosmetics',
     date: '2024',
     role: 'React Native Developer',
@@ -423,6 +433,7 @@ export const projects = [
   },
   {
     slug: 'thriveco',
+    installs: '10K+',
     title: 'ThriveCo',
     date: '2024',
     role: 'React Native Developer',
@@ -456,6 +467,7 @@ export const projects = [
   },
   {
     slug: 'fashor',
+    installs: '500K+',
     title: 'Fashor',
     date: '2024',
     role: 'React Native Developer',
@@ -485,6 +497,7 @@ export const projects = [
   },
   {
     slug: 'super-tails',
+    installs: '1M+',
     title: 'Super Tails',
     date: '2024',
     role: 'React Native Developer',
@@ -573,7 +586,7 @@ export const projects = [
       'Created analytics interface for business insights',
     ],
     result: [
-      'Streamlined order processing reducing time by 45%',
+      'Cut repeated API requests by about 40 percent with TanStack Query caching',
       'Improved inventory accuracy with real-time tracking',
       'Enhanced business visibility through comprehensive analytics',
       'Increased customer satisfaction with faster order fulfillment',
@@ -635,6 +648,44 @@ export const projects = [
   },
 
   // Personal Projects
+  {
+    slug: 'vyapaariq',
+    title: 'VyapaarIQ AI',
+    date: '2026',
+    role: 'Product and full stack',
+    category: 'personal',
+    shortDescription:
+      'Business software for Indian wholesalers: orders, payments and stock, with an AI desk that answers from the shop\u2019s own numbers.',
+    longDescription:
+      'Many wholesalers run their business from WhatsApp, paper and Excel. VyapaarIQ puts customers, quotations, orders and payments in one place, then tells the owner each morning what needs attention. The screens below show the real product with sample data.',
+    techStack: ['React', 'FastAPI', 'Python', 'MongoDB', 'Claude', 'Gemini', 'LiteLLM', 'Emergent'],
+    problem:
+      'An owner wants to ask \u201cwho should I call for payment today?\u201d and trust the answer. A language model alone can invent a number, and in a payments app one wrong number ends the trust.',
+    approach: [
+      'Code does the maths, the model writes the words. Totals, overdue amounts and the health score are calculated from the database first, and only those results go to the model.',
+      'Orders can start from a WhatsApp chat. The app reads an exported chat, sorts messages by rules, lets the model pick out items and amounts with a confidence for each field, and matches names to known customers.',
+      'A person approves every suggestion. Nothing from a chat becomes an order or a payment until the owner has checked it, and low-confidence fields are highlighted.',
+      'Each business sees only its own data. Every record carries the organisation it belongs to, and queries filter on it.',
+      'The model provider can change. Calls go through one layer, which made it possible to move between Claude and Gemini when quotas and model versions changed.',
+    ],
+    result: [
+      'Quotation to order to payment works end to end, with GST and a running ledger for each customer',
+      'Daily briefing, business chat and a list of customers to follow up',
+      'CSV and Excel import, a Shopify connection, and subscription billing in test mode',
+      'Light and dark themes, on laptop and phone',
+    ],
+    image: '/Portfolio/project-vyapaariq.jpg',
+    isLogo: false,
+    wide: true,
+    screenshots: [
+      '/Portfolio/Vyapaar/dashboard.jpg',
+      '/Portfolio/Vyapaar/insights.jpg',
+      '/Portfolio/Vyapaar/customer-ledger.jpg',
+      '/Portfolio/Vyapaar/orders-dark.jpg',
+    ],
+    githubUrl: null,
+    liveUrl: null,
+  },
   {
     slug: 'rentease',
     title: 'RentEase App',
@@ -818,4 +869,9 @@ export const projects = [
     githubUrl: 'https://github.com/Its-Ashu/ExpenseTrackerApp',
     liveUrl: null,
   },
-]
+];
+
+// The most used apps come first. Projects with the same band keep their order.
+export const projects = [...allProjects].sort(
+  (a, b) => (bands[b.installs] ?? 0) - (bands[a.installs] ?? 0),
+);

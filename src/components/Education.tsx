@@ -21,7 +21,7 @@ export default function Education() {
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:flex-wrap sm:items-end sm:justify-between">
             <div className="min-w-0">
               <h3 className="font-display text-xl font-semibold sm:text-2xl">
-                B.Tech — Information Technology
+                B.Tech, Information Technology
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Bhagwan Arihant Institute of Technology

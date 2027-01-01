@@ -8,13 +8,10 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({
-      spa: {
-        enabled: true,
-        prerender: {
-          outputPath: "/index.html",
-          crawlLinks: false,
-        },
-      },
+      // Every page is written as real HTML, so search engines and link previews can read it.
+      prerender: { enabled: true, crawlLinks: true, failOnError: true },
+      // The empty shell is only the fallback for unknown addresses.
+      spa: { enabled: true, prerender: { outputPath: "/404.html", crawlLinks: false } },
     }),
     viteReact(),
   ],

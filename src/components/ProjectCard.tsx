@@ -12,6 +12,7 @@ type Project = {
   isLogo?: boolean;
   playStore?: string | null;
   appStore?: string | null;
+  installs?: string;
 };
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -80,7 +81,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               className={
                 project.isLogo
                   ? "max-h-[55%] max-w-[55%] object-contain transition-transform duration-500 group-hover:scale-105"
-                  : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  : "h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
               }
             />
           ) : (
@@ -97,6 +98,12 @@ export default function ProjectCard({ project }: { project: Project }) {
               {project.category === "client" ? "Client" : "Personal"}
             </span>
           </div>
+
+          {project.installs && (
+            <p className="mt-1 text-sm text-[oklch(0.85_0.13_215)]">
+              {project.installs} installs on Google Play
+            </p>
+          )}
 
           <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
             {project.shortDescription}

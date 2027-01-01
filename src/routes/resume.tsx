@@ -6,7 +6,7 @@ const resumePath = "/Portfolio/AshishPipaliya_ReactNative_Resume.pdf";
 export const Route = createFileRoute("/resume")({
   head: () => ({
     meta: [
-      { title: "Resume — Ashish Pipaliya" },
+      { title: "Résumé | Ashish Pipaliya" },
       { name: "description", content: "Resume of Ashish Pipaliya, React Native engineer." },
     ],
   }),
@@ -32,11 +32,20 @@ function Resume() {
           </a>
         </div>
 
-        <div className="gradient-border mt-8 overflow-hidden rounded-3xl bg-black/30">
-          <object data={resumePath} type="application/pdf" className="h-[80vh] w-full">
-            <iframe src={resumePath} className="h-[80vh] w-full" title="Resume PDF" />
-          </object>
-        </div>
+        {/* An image, because phones do not show a PDF inside a page. Tap it for the real file. */}
+        <a
+          href={resumePath}
+          aria-label="Open the résumé as a PDF"
+          className="mx-auto mt-8 block max-w-4xl overflow-hidden rounded-2xl bg-white"
+        >
+          <img
+            src="/Portfolio/resume-preview.webp"
+            width={1075}
+            height={1521}
+            alt="Résumé of Ashish Pipaliya, React Native Developer. The PDF has the same text."
+            className="h-auto w-full"
+          />
+        </a>
       </div>
     </motion.div>
   );

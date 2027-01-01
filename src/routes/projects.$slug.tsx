@@ -25,7 +25,11 @@ type Project = {
   liveUrl?: string | null;
   playStore?: string | null;
   appStore?: string | null;
+  installs?: string;
+  wide?: boolean;
 };
+
+const SITE = "https://its-ashu.github.io";
 
 function findProject(slug: string): Project | undefined {
   return (projects as Project[]).find((p) => p.slug === slug);
@@ -41,12 +45,12 @@ export const Route = createFileRoute("/projects/$slug")({
     const p = loaderData?.project;
     return {
       meta: [
-        { title: p ? `${p.title} — Case Study · Ashish Pipaliya` : "Project" },
+        { title: p ? `${p.title} case study | Ashish Pipaliya` : "Project" },
         { name: "description", content: p?.shortDescription ?? "" },
         { property: "og:title", content: p?.title ?? "Project" },
         { property: "og:description", content: p?.shortDescription ?? "" },
-        ...(p?.image ? [{ property: "og:image", content: p.image }] : []),
-        ...(p?.image ? [{ name: "twitter:image", content: p.image }] : []),
+        ...(p?.image ? [{ property: "og:image", content: SITE + p.image }] : []),
+        ...(p?.image ? [{ name: "twitter:image", content: SITE + p.image }] : []),
       ],
     };
   },
@@ -118,7 +122,9 @@ function ProjectDetail() {
           className="gradient-border mt-8 overflow-hidden rounded-[2rem]"
         >
           <div
-            className="relative flex h-72 items-center justify-center overflow-hidden sm:h-96"
+            className={`relative flex items-center justify-center overflow-hidden ${
+              project.wide ? "aspect-[40/21]" : "h-72 sm:h-96"
+            }`}
             style={bg}
           >
             {project.image && (
@@ -128,7 +134,7 @@ function ProjectDetail() {
                 className={
                   project.isLogo
                     ? "max-h-[55%] max-w-[55%] object-contain"
-                    : "h-full w-full object-cover"
+                    : "h-full w-full object-cover object-left-top"
                 }
               />
             )}
@@ -148,6 +154,7 @@ function ProjectDetail() {
             </span>
             <span className="chip">{project.date}</span>
             <span className="chip">{project.role}</span>
+            {project.installs && <span className="chip">{project.installs} Google Play installs</span>}
           </div>
           <h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl">
             {project.title}
@@ -225,7 +232,13 @@ function ProjectDetail() {
 
         {project.screenshots && project.screenshots.length > 0 && (
           <Section delay={0.45} title="Screens">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            <div
+              className={
+                project.wide
+                  ? "grid gap-4 sm:grid-cols-2"
+                  : "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+              }
+            >
               {project.screenshots.map((src: string, i: number) => (
                 <motion.button
                   key={src + i}
@@ -233,12 +246,14 @@ function ProjectDetail() {
                   onClick={() => setLightbox(i)}
                   className="gradient-border group overflow-hidden rounded-2xl"
                 >
-                  <div className="aspect-[9/16] overflow-hidden bg-black/30">
+                  <div
+                    className={`${project.wide ? "aspect-[16/10]" : "aspect-[9/16]"} overflow-hidden bg-black/30`}
+                  >
                     <img
                       src={src}
-                      alt={`Screenshot ${i + 1}`}
+                      alt={`${project.title}, screen ${i + 1}`}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                 </motion.button>

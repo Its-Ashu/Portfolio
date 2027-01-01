@@ -21,23 +21,23 @@ export default function About() {
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
               I&apos;m a <span className="text-foreground font-medium">React Native developer</span>{" "}
-              with <span className="text-foreground">3 years</span> of hands-on experience
-              shipping production mobile applications used by real customers every day.
+              with <span className="text-foreground">3.5 years</span> of hands-on experience
+              on production apps that real customers shop with every day.
             </p>
             <p>
               I specialize in{" "}
               <span className="text-foreground">React Native, TypeScript, Redux, Firebase</span>{" "}
-              and the MERN stack — focusing on clean architecture, reusable components, and the
-              tiny interactions that make an app feel premium. I&apos;ve delivered{" "}
+              and the MERN stack, with a focus on reusable components and the small interactions
+              that make an app feel finished. I&apos;ve worked on{" "}
               <span className="text-foreground">15+ apps</span> across e-commerce, finance, and
               B2B, including <span className="text-foreground">GNC, Bellavita, Kalki</span> and{" "}
               <span className="text-foreground">Bombay Shirt Company</span>.
             </p>
             <p>
-              From crafting responsive UIs to integrating scalable backends, I deliver
-              production-ready apps with measurable impact — including performance improvements
-              of up to <span className="text-foreground">30%</span>. Currently open to full-time
-              React Native roles and product-minded teams.
+              I also build on the server side. My own product,{" "}
+              <span className="text-foreground">VyapaarIQ</span>, is business software for Indian
+              wholesalers with a React front end and a FastAPI backend. I&apos;m open to full-time
+              React Native roles, remote or in the office.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-2">

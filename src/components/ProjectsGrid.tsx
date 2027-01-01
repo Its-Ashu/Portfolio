@@ -27,8 +27,7 @@ export default function ProjectsGrid() {
               Apps people <span className="gradient-text">actually use</span>.
             </h2>
             <p className="mt-3 max-w-xl text-muted-foreground">
-              A selection of shipped mobile applications — from large e-commerce brands to
-              focused product work.
+              A selection of live shopping apps, most used first, and products of my own.
             </p>
           </div>
 

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "../components/Hero";
+import Proof from "../components/Proof";
 import About from "../components/About";
 import Education from "../components/Education";
 import Experience from "../components/Experience";
@@ -10,17 +11,17 @@ import Contact from "../components/Contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ashish Pipaliya — React Native Engineer" },
+      { title: "Ashish Pipaliya, React Native Engineer" },
       {
         name: "description",
         content:
-          "Portfolio of Ashish Pipaliya, React Native engineer building scalable, high-performance mobile apps for production e-commerce brands.",
+          "React Native engineer in Surat, India. 15+ production apps, five with over 1 million Google Play installs each.",
       },
-      { property: "og:title", content: "Ashish Pipaliya — React Native Engineer" },
+      { property: "og:title", content: "Ashish Pipaliya, React Native Engineer" },
       {
         property: "og:description",
         content:
-          "Portfolio: 15+ shipped mobile apps. React Native, TypeScript, Redux, Firebase, MERN.",
+          "15+ production apps, five with over 1 million Google Play installs each. React Native, TypeScript, payments and store releases.",
       },
     ],
   }),
@@ -31,6 +32,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <Proof />
       <About />
       <Skills />
       <Experience />

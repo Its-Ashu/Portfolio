@@ -94,11 +94,11 @@ export default function Hero() {
           variants={item}
           className="mx-auto mt-7 max-w-2xl text-base text-muted-foreground sm:text-lg"
         >
-          I design and ship scalable, high-performance mobile apps for brands like{" "}
-          <span className="text-foreground">GNC</span>,{" "}
-          <span className="text-foreground">Kalki</span>, and{" "}
-          <span className="text-foreground">Bombay Shirt Company</span> — combining clean
-          architecture with details that feel right.
+          I build the shopping apps behind brands like{" "}
+          <span className="text-foreground">GNC India</span>,{" "}
+          <span className="text-foreground">Bellavita</span> and{" "}
+          <span className="text-foreground">Supertails</span>: product lists, checkout, payments
+          and store releases, on iOS and Android.
         </motion.p>
 
         <motion.div
@@ -121,9 +121,9 @@ export default function Hero() {
           className="mt-14 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md sm:mx-auto sm:max-w-xl"
         >
           {[
-            { v: "3+", l: "Years experience" },
+            { v: "3.5", l: "Years experience" },
             { v: "15+", l: "Production apps" },
-            { v: "~30%", l: "Avg. perf gain" },
+            { v: "5", l: "Apps with 1M+ installs" },
           ].map((s) => (
             <div key={s.l} className="bg-background/40 px-3 py-4">
               <div className="font-display text-2xl font-bold gradient-text">{s.v}</div>
